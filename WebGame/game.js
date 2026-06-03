@@ -16,7 +16,7 @@ const MONSTER_ATTACK_INTERVAL = 1.5;
 const BOSS_ATTACK_INTERVAL = 3.0;
 const FIRST_MONSTER_DELAY = 2.0;
 const FIRST_HERO_ATTACK_DELAY = 0.9;
-const VICTORY_PAUSE = 0.8;
+const VICTORY_PAUSE = 1.05;
 const NORMAL_TIME_LIMIT = 26;
 const BOSS_TIME_LIMIT = 38;
 const ANIMATION_SPEED = 20;
@@ -7991,7 +7991,7 @@ function displaySkillEffect() {
     if (!node || !img) return;
 
     const flash = skillFlashes?.[id] || { timer: 0, text: "", type: id };
-    const visible = state.phase === "fighting" && flash.timer > 0;
+    const visible = (state.phase === "fighting" || state.phase === "victory") && flash.timer > 0;
 
     const bossClass = id === "foxfire" && state.monster?.isBoss ? "boss" : "";
     node.className = `skill-effect-sprite ${id} ${bossClass} ${visible ? "" : "hidden"}`;
