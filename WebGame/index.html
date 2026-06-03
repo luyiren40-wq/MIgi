@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0f1724">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="IdleQuest">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <title>Idle Quest</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="startScreen" class="start-screen" role="button" aria-label="点击进入游戏">
+    <div class="start-screen__shade"></div>
+  </div>
+
+  </div>
+
+  <main id="app" class="game-root--hidden">
+    <section class="battle-shell">
+      <header class="topbar compact-topbar">
+        <div class="stage-action">
+          <span id="stageLabel" class="stage-chip">第 1 关</span>
+          <button id="manualAdvance" class="primary compact-advance hidden" type="button">下一关</button>
+        </div>
+
+        <div class="idle-info">
+          <span id="statusText">挂机中</span>
+          <div class="wallet compact-wallet">
+            <img src="../GameResources/coin_icon.png" alt="">
+            <span id="goldText">0</span>
+          </div>
+        </div>
+      </header>
+
+      <div id="offlineBanner" class="offline hidden">
+        <img src="../GameResources/coin_icon.png" alt="">
+        <div>
+          <strong>离线收益</strong>
+          <span id="offlineText"></span>
+        </div>
+        <button id="closeOffline" type="button">×</button>
+      </div>
+
+      <div class="battlefield">
+        <div class="midground"></div>
+        <div class="ground"></div>
+        <img id="heroSprite" class="hero" src="../GameResources/hero_walk_0.png" alt="">
+        <img id="monsterSprite" class="monster hidden" src="../GameResources/monster_idle_0.png" alt="">
+        <img id="hitSprite" class="hit hidden" src="../GameResources/hit_effect_0.png" alt="">
+        <div id="failOverlay" class="fail hidden">
+          <strong>挑战失败</strong>
+          <span>升级属性后再挑战下一关</span>
+        </div>
+      </div>
+
+      <div class="bars">
+        <div class="bar-row">
+          <span id="heroName">开拓者 Lv.1</span>
+          <em id="heroHp">130/130</em>
+          <div class="bar"><i id="heroHpFill"></i></div>
+        </div>
+        <div class="bar-row">
+          <span id="monsterName">寻找敌人</span>
+          <em id="monsterHp">--</em>
+          <div class="bar monster-bar"><i id="monsterHpFill"></i></div>
+        </div>
+      </div>
+
+      <ol id="eventLog" class="log"></ol>
+    </section>
+
+    <section class="panel-shell">
+      <div id="panelContent" class="panel-content"></div>
+      <nav class="tabs" aria-label="游戏菜单">
+        <button class="tab active" data-tab="character" type="button"><img src="../GameResources/tab_character_icon.png" alt=""><span>角色</span></button>
+        <button class="tab" data-tab="attributes" type="button"><img src="../GameResources/tab_attributes_icon.png" alt=""><span>属性</span></button>
+        <button class="tab" data-tab="equipment" type="button"><img src="../GameResources/tab_equipment_icon.png" alt=""><span>装备</span></button>
+        <button class="tab" data-tab="fairy" type="button"><img src="../GameResources/tab_fairy_icon.png" alt=""><span>精灵</span></button>
+        <button class="tab" data-tab="map" type="button"><img src="../GameResources/activity_rift_icon.png" alt=""><span>地图</span></button>
+        <button class="tab" data-tab="activity" type="button"><img src="../GameResources/activity_icon.png" alt=""><span>活动</span></button>
+        <button class="tab" data-tab="lottery" type="button"><img src="../GameResources/tab_lottery_icon.png" alt=""><span>抽奖</span></button>
+      </nav>
+    </section>
+  </main>
+  <script src="game.js"></script>
+  <script src="pwa.js"></script>
+</body>
+</html>
