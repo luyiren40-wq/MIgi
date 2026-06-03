@@ -7,6 +7,7 @@ const tabs = {
   fairy: "精灵",
   map: "地图",
   activity: "活动",
+  boxes: "宝箱",
   lottery: "抽奖"
 };
 
@@ -6252,6 +6253,7 @@ function renderPanel() {
   if (state.selectedTab === "fairy") renderFairy();
   if (state.selectedTab === "map") renderMap();
   if (state.selectedTab === "activity") renderActivity();
+  if (state.selectedTab === "boxes") renderBoxes();
   if (state.selectedTab === "lottery") renderLottery();
 }
 
@@ -7284,9 +7286,21 @@ function renderBoxPanel() {
         }).join("")}
       </div>
 
-      <div class="hint-line">宝箱来自 BOSS、任务、成就和区域突破奖励。</div>
+      <div class="hint-line">第10关起每个 BOSS 都会掉落宝箱；宝箱关、悬赏、任务和区域突破也会额外获得。</div>
     </section>
   `;
+}
+
+function renderBoxes() {
+  ensureBoxes();
+
+  els.panelContent.innerHTML = `
+    <div class="panel-page boxes-page">
+      ${renderBoxPanel()}
+    </div>
+  `;
+
+  bindBoxButtons();
 }
 
 
